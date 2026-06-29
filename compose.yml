@@ -1,0 +1,21 @@
+services:
+  # PersonaPlex full-duplex conversational speech server (Moshi WebSocket on :8998).
+  # On the 4090 box this runs natively; on the P100 it's an empirical attempt (likely fails: no bf16).
+  personaplex:
+    build:
+      context: ./server
+    restart: unless-stopped
+    ports:
+      - "8998:8998"
+    volumes:
+      - hf_cache:/root/.cache/huggingface
+    devices:
+      - "nvidia.com/gpu=all"
+    security_opt:
+      - "label=disable"
+    environment:
+      # Gated model: requires accepting the license at hf.co/nvidia/personaplex-7b-v1.
+      HF_TOKEN: ${HF_TOKEN}
+
+volumes:
+  hf_cache:

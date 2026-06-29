@@ -1,0 +1,18 @@
+# PersonaPlex (Moshi-based) full-duplex conversational speech server.
+# Supported GPUs per NVIDIA: Ampere (A100) / Hopper (H100). Ada (RTX 4090) works too (bf16 + flash attn).
+# Pascal (P100) lacks bf16 and is NOT supported — included here only for an empirical attempt.
+FROM docker.io/pytorch/pytorch:2.4.1-cuda12.1-cudnn9-runtime
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+      git libopus-dev ffmpeg \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+# NVIDIA's PersonaPlex fork of moshi (server speaks --hf-repo nvidia/personaplex-7b-v1).
+RUN git clone --depth 1 https://github.com/NVIDIA/personaplex.git
+RUN pip install --no-cache-dir ./personaplex/moshi accelerate
+
+EXPOSE 8998
+# HF_TOKEN (with the gated license accepted) is supplied at runtime to download the weights.
+# --host 0.0.0.0 so the bridge can reach it; no SSL so the ws:// bridge is simple on a trusted LAN.
+CMD ["python", "-m", "moshi.server", "--hf-repo", "nvidia/personaplex-7b-v1", "--host", "0.0.0.0", "--port", "8998"]
