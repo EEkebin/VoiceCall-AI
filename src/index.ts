@@ -7,7 +7,7 @@ const client = new Client({
 });
 
 client.once(Events.ClientReady, (c) => {
-  console.log(`✅ Banter online as ${c.user.tag} — ${commandMap.size} commands loaded.`);
+  console.log(`✅ VoiceCall-AI online as ${c.user.tag} — ${commandMap.size} commands loaded.`);
   console.log(`   PersonaPlex server: ${config.MOSHI_WS_URL}`);
 });
 

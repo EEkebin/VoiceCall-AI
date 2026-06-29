@@ -1,4 +1,4 @@
-# Banter 🎙️
+# VoiceCall-AI 🎙️
 
 > A Discord bot that **joins a voice call and holds a real, full-duplex conversation** — powered by NVIDIA **PersonaPlex** (Moshi).
 
@@ -11,7 +11,7 @@ the same time, handles interruptions and backchannels. `/leave` and it's gone. T
 Discord voice call  (Opus 48 kHz)
         │  receive (all speakers mixed)        ▲  play model voice
         ▼                                       │
-   Banter bot (Node) ── ffmpeg 48k⇄24k ── WebSocket /api/chat ──┐
+   VoiceCall-AI bot (Node) ── ffmpeg 48k⇄24k ── WebSocket /api/chat ──┐
                                                                  ▼
                               PersonaPlex (Moshi) server  ── GPU (bf16) ──> speech-to-speech
 ```
